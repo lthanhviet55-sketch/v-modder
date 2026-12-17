@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="V-MODDER - Gaming, mod và cộng đồng.">
+  <title>V-MODDER | Gaming Links</title>
+  <style>
+    :root {
+      --bg: #08080a;
+      --panel: #101014;
+      --panel-2: #191419;
+      --red: #f02b3b;
+      --red-2: #ff5361;
+      --text: #f7f3f4;
+      --muted: #aaa1a5;
+      --line: rgba(255, 75, 91, .32);
+      --glow: 0 0 22px rgba(240, 43, 59, .25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(145, 20, 34, .22), transparent 42%),
+        radial-gradient(ellipse at 8% 70%, rgba(105, 12, 25, .16), transparent 38%),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      padding: 28px 16px 48px;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; }
+    .site {
+      width: min(100%, 540px);
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(17,16,19,.98), rgba(5,5,7,.98));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 25px 90px rgba(0,0,0,.65), 0 0 45px rgba(190,20,40,.12);
+      position: relative;
+    }
+    .hero {
+      min-height: 265px;
+      margin: 10px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 19px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 22% 35%, rgba(255,60,75,.45), transparent 24%),
+        radial-gradient(circle at 78% 65%, rgba(120,10,28,.7), transparent 30%),
+        linear-gradient(135deg, #26070d, #100d12 52%, #310812);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,75,91,.35);
+      width: 250px; height: 250px; border-radius: 50%; z-index: -1;
+      animation: orbit 18s linear infinite;
+    }
+    .hero::after { width: 340px; height: 340px; animation-direction: reverse; border-style: dashed; opacity: .5; }
+    .hero-content { padding: 35px 18px; }
+    .eyebrow { color: #ff9aa3; letter-spacing: .28em; font-size: 10px; font-weight: 800; }
+    .hero h1 {
+      margin: 12px 0 8px; font-size: clamp(29px, 7vw, 43px);
+      letter-spacing: .04em; text-transform: uppercase; font-weight: 950;
+      text-shadow: 0 0 8px rgba(255,70,85,.8), 0 0 28px rgba(240,43,59,.55);
+    }
+    .hero p { color: #e6cbd0; font-size: 12px; letter-spacing: .12em; margin: 0; }
+    .hero-mark { font-size: 34px; filter: drop-shadow(0 0 13px rgba(255,55,75,.8)); }
+    .profile { text-align: center; padding: 0 24px; margin-top: -49px; position: relative; }
+    .avatar-wrap {
+      width: 98px; height: 98px; margin: 0 auto 12px; padding: 4px;
+      border-radius: 50%; background: linear-gradient(135deg, #ff6975, #8d0718 55%, #ff263b);
+      box-shadow: 0 0 0 5px #0c0b0e, 0 0 28px rgba(240,43,59,.4);
+    }
+    .avatar {
+      width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 35%, #48212a, #111 68%);
+      font-size: 38px; border: 2px solid #1b1115; overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile h2 { font-size: 22px; margin: 8px 0 6px; font-weight: 850; }
+    .verified { color: #ff5868; font-size: 13px; vertical-align: 2px; }
+    .profile p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0 auto; max-width: 390px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
+      color: #d7c5c8; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      border: 1px solid rgba(255,75,91,.25); background: rgba(240,43,59,.07);
+      padding: 7px 11px; border-radius: 30px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff394d; box-shadow: 0 0 10px #ff394d; }
+    .links { padding: 4px 25px 0; }
+    .section-title {
+      display: flex; align-items: center; gap: 10px; justify-content: center;
+      margin: 31px 0 16px; color: #fff; font-size: 14px; font-weight: 850;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .section-title::before, .section-title::after { content: ""; height: 1px; flex: 1; max-width: 58px; background: linear-gradient(90deg, transparent, var(--red)); }
+    .section-title::after { transform: scaleX(-1); }
+    .link-button {
+      min-height: 58px; display: flex; align-items: center; gap: 13px;
+      padding: 12px 15px; margin: 0 0 16px; text-decoration: none;
+      background: linear-gradient(105deg, #21191e, #17151b);
+      border: 1px solid rgba(255,90,105,.48);
+      box-shadow: 5px 6px 0 #7f1020, 0 0 17px rgba(240,43,59,.08);
+      color: #f5cbd0; transition: transform .22s ease, background .22s ease, box-shadow .22s ease, border-color .22s ease;
+      position: relative; overflow: hidden;
+    }
+    .link-button::before {
+      content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.10), transparent);
+      transition: transform .55s ease;
+    }
+    .link-button:hover { transform: translateY(-3px); background: linear-gradient(105deg, #45131c, #24141b); border-color: #ff6674; box-shadow: 5px 9px 0 #a31529, var(--glow); color: white; }
+    .link-button:hover::before { transform: translateX(120%); }
+    .link-button:active { transform: translateY(1px) scale(.99); box-shadow: 2px 3px 0 #7f1020; }
+    .link-icon {
+      flex: 0 0 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid rgba(255,94,110,.42); background: rgba(240,43,59,.12);
+      border-radius: 8px; font-size: 17px;
+    }
+    .link-label { flex: 1; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .035em; }
+    .link-arrow { color: #ff6573; font-size: 17px; }
+    .notice {
+      margin: 28px 25px 0; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.025);
+      color: #968d91; font-size: 11px; line-height: 1.6; text-align: center;
+    }
+    .footer { text-align: center; color: #696166; font-size: 10px; padding: 25px 15px 27px; letter-spacing: .08em; }
+    .footer strong { color: #e45b68; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @media (min-width: 700px) {
+      body { padding-top: 45px; }
+      .site { width: min(100%, 600px); }
+      .hero { min-height: 300px; }
+      .links { padding-left: 42px; padding-right: 42px; }
+      .link-button { min-height: 62px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="site">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-mark">⚔</div>
+        <div class="eyebrow">V-MODDER • GAMING • COMMUNITY</div>
+        <h1>V-MODDER</h1>
+        <p>YOUR MODDING & GAMING HUB</p>
+      </div>
+    </header>
+
+    <section class="profile reveal">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar">
+          <span aria-label="Avatar mặc định">V</span>
+        </div>
+      </div>
+      <h2>V-MODDER <span class="verified">✦</span></h2>
+      <p>Nơi chia sẻ liên kết tải game, cập nhật và các nội dung gaming. Cảm ơn mọi người đã luôn ủng hộ!</p>
+      <div class="status"><span class="status-dot"></span> Official links</div>
+    </section>
+
+    <section class="links">
+      <h3 class="section-title reveal">🎮 Link tải game</h3>
+      <a class="link-button reveal" href="https://example.com" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">🍎</span><span class="link-label">LINK TẢI GAME IOS</span><span class="link-arrow">›</span>
+      </a>
+      <a class="link-button reveal" href="https://example.com" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">🤖</span><span class="link-label">LINK TẢI GAME ANDROID</span><span class="link-arrow">›</span>
+      </a>
+
+      <h3 class="section-title reveal">🔑 Link Get Key</h3>
+      <a class="link-button reveal" href="https://example.com" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">🔑</span><span class="link-label">GET KEY CHO IOS</span><span class="link-arrow">›</span>
+      </a>
+      <a class="link-button reveal" href="https://example.com" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">🔑</span><span class="link-label">GET KEY CHO ANDROID</span><span class="link-arrow">›</span>
+      </a>
+
+      <h3 class="section-title reveal">📢 Hỗ trợ & cập nhật</h3>
+      <a class="link-button reveal" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">✈</span><span class="link-label">CỘNG ĐỒNG TELEGRAM</span><span class="link-arrow">›</span>
+      </a>
+      <a class="link-button reveal" href="https://zalo.me/" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">☏</span><span class="link-label">LIÊN HỆ ZALO</span><span class="link-arrow">›</span>
+      </a>
+    </section>
+
+    <aside class="notice reveal">
+      ⚠️ Lưu ý: Chỉ tải nội dung từ những đường dẫn chính thức do V-MODDER cung cấp. Kiểm tra kỹ liên kết trước khi cài đặt.
+    </aside>
+    <footer class="footer">© <span id="year"></span> <strong>V-MODDER</strong> · ALL RIGHTS RESERVED</footer>
+  </main>
+
+  <script>
+    // ===== TUỲ CHỈNH WEBSITE TẠI ĐÂY =====
+    // Thay URL trong href của từng nút ở phía trên bằng liên kết thật.
+    // Đổi avatar mặc định: thay phần tử bên trong #avatar bằng
+    // <img src="avatar.jpg" alt="V-MODDER"> và đặt avatar.jpg cạnh index.html.
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Hiệu ứng xuất hiện khi cuộn trang
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element, index) => {
+      element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
